@@ -1,6 +1,6 @@
 {
   "name": "qwen-aegis",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Automated Epistemic Governance & Intelligence System — multi-agent codebase auditing for Qwen Code",
   "bin": {
     "qwen-aegis": "bin/install.js"
