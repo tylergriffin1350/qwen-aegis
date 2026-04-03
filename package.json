@@ -1,0 +1,42 @@
+{
+  "name": "qwen-aegis",
+  "version": "1.0.0",
+  "description": "Automated Epistemic Governance & Intelligence System — multi-agent codebase auditing for Qwen Code",
+  "bin": {
+    "qwen-aegis": "bin/install.js"
+  },
+  "files": [
+    "bin",
+    "src/core",
+    "src/transform",
+    "src/domains",
+    "src/schemas",
+    "src/rules",
+    "src/tools",
+    "commands",
+    "README.md"
+  ],
+  "keywords": [
+    "qwen",
+    "qwen-code",
+    "qwen-cli",
+    "ai",
+    "code-audit",
+    "multi-agent",
+    "aegis",
+    "codebase-analysis"
+  ],
+  "author": "Chris Kahler (adapted for Qwen by tylergriffin1350)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tylergriffin1350/qwen-aegis.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tylergriffin1350/qwen-aegis/issues"
+  },
+  "homepage": "https://github.com/tylergriffin1350/qwen-aegis#readme",
+  "engines": {
+    "node": ">=16.7.0"
+  }
+}
