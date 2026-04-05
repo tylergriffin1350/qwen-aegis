@@ -133,7 +133,7 @@ Create `.aegis/MANIFEST.md` with:
 
 Version: {read from ~/.qwen/aegis/ if available, else "unknown"}
 Framework path: ~/.qwen/aegis/
-Commands path: ~/.qwen/commands/qwen-aegis/
+Commands path: ~/.qwen/commands/aegis/
 Initialized: {ISO 8601 timestamp}
 
 ## Installed Tools

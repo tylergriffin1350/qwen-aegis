@@ -55,15 +55,25 @@ function expandTilde(filePath) {
   return filePath;
 }
 
-function copyDir(srcDir, destDir, skipDirs = []) {
+/**
+ * Recursively copy directory, replacing ~/.qwen/ paths in .md files
+ */
+function copyDir(srcDir, destDir, pathPrefix, skipDirs = []) {
   fs.mkdirSync(destDir, { recursive: true });
   const entries = fs.readdirSync(srcDir, { withFileTypes: true });
   for (const entry of entries) {
     if (skipDirs.includes(entry.name)) continue;
     const srcPath = path.join(srcDir, entry.name);
     const destPath = path.join(destDir, entry.name);
-    if (entry.isDirectory()) copyDir(srcPath, destPath, skipDirs);
-    else fs.copyFileSync(srcPath, destPath);
+    if (entry.isDirectory()) {
+      copyDir(srcPath, destPath, pathPrefix, skipDirs);
+    } else if (entry.name.endsWith('.md')) {
+      let content = fs.readFileSync(srcPath, 'utf8');
+      content = content.replace(/~\/\.qwen\//g, pathPrefix);
+      fs.writeFileSync(destPath, content);
+    } else {
+      fs.copyFileSync(srcPath, destPath);
+    }
   }
 }
 
@@ -97,7 +107,7 @@ if (hasHelp) {
     npx qwen-aegis --local
 
   ${yellow}What gets installed:${reset}
-    ${cyan}commands/qwen-aegis/${reset}       8 slash commands
+    ${cyan}commands/aegis/${reset}         8 slash commands
     ${cyan}aegis/${reset}                    Framework (core, transform, domains, schemas, rules, tools)
 `);
   process.exit(0);
@@ -109,7 +119,10 @@ function install(isGlobal) {
   const globalDir = configDir || path.join(os.homedir(), '.qwen');
   const qwenDir = isGlobal ? globalDir : path.join(process.cwd(), '.qwen');
   const aegisDest = path.join(qwenDir, 'aegis');
-  const cmdsDest = path.join(qwenDir, 'commands', 'qwen-aegis');
+  const cmdsDest = path.join(qwenDir, 'commands', 'aegis');
+
+  // Path prefix for @-reference replacement in .md files
+  const pathPrefix = isGlobal ? '~/.qwen/' : './.qwen/';
 
   const locationLabel = isGlobal
     ? qwenDir.replace(os.homedir(), '~')
@@ -124,17 +137,17 @@ function install(isGlobal) {
 
   console.log(`  Installing to ${cyan}${locationLabel}${reset}\n`);
 
-  // Copy framework
+  // Copy framework with path replacement
   if (fs.existsSync(path.join(src, 'src'))) {
-    copyDir(path.join(src, 'src'), aegisDest);
+    copyDir(path.join(src, 'src'), aegisDest, pathPrefix);
     console.log(`  ${green}+${reset} aegis/ ${dim}(${countFiles(aegisDest)} framework files)${reset}`);
   }
 
-  // Copy commands
+  // Copy commands with path replacement
   if (fs.existsSync(path.join(src, 'commands'))) {
     fs.mkdirSync(cmdsDest, { recursive: true });
-    copyDir(path.join(src, 'commands'), cmdsDest);
-    console.log(`  ${green}+${reset} commands/qwen-aegis/ ${dim}(${countFiles(cmdsDest)} commands)${reset}`);
+    copyDir(path.join(src, 'commands'), cmdsDest, pathPrefix);
+    console.log(`  ${green}+${reset} commands/aegis/ ${dim}(${countFiles(cmdsDest)} commands)${reset}`);
   }
 
   console.log(`

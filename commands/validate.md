@@ -28,7 +28,7 @@ Verify the AEGIS framework is installed:
    - If YES: count files in key subdirectories (domains/, schemas/, rules/, tools/, core/, transform/)
    - If NO: report "Framework not installed" and suggest `install.sh`
 
-2. Check `~/.qwen/commands/qwen-aegis/` exists:
+2. Check `~/.qwen/commands/aegis/` exists:
    - If YES: list command files, count them
    - If NO: report "Commands not installed" and suggest `install.sh`
 
@@ -135,7 +135,7 @@ AEGIS Validation Report
 
 Framework:
   {✓/✗} ~/.qwen/aegis/         ({N} files)
-  {✓/✗} ~/.qwen/commands/qwen-aegis/ ({M} commands)
+  {✓/✗} ~/.qwen/commands/aegis/ ({M} commands)
 
 Tools:
   {✓/✗} semgrep       {version}  {(venv) if applicable}

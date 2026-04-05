@@ -15,7 +15,7 @@ Produces: Phase 0 (Context & Threat Modeling) output, building on the `.aegis/` 
 </objective>
 
 <execution_context>
-@{~/.qwen/commands/qwen-aegis/init.md}
+@{~/.qwen/commands/aegis/init.md}
 @{~/.qwen/aegis/core/workflows/phase-0-context.md}
 @{~/.qwen/aegis/core/workflows/phase-1-reconnaissance.md}
 @{~/.qwen/aegis/core/workflows/phase-2-domain-audits.md}
